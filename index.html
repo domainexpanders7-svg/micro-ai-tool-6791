@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Power Tool 6791</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-gradient: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --primary: #4e9af1;
+            --transition: 0.3s ease;
+            --font: 'Roboto', sans-serif;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{
+            font-family: var(--font);
+            background: var(--bg-gradient);
+            color:#e0e0e0;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:flex-start;
+            padding:1rem;
+        }
+        h1{
+            margin:1rem 0;
+            font-weight:700;
+            text-align:center;
+            font-size:2rem;
+        }
+        .glass{
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width:100%;
+            max-width:600px;
+            padding:1.5rem;
+            margin:1rem 0;
+        }
+        .input-group{
+            display:flex;
+            flex-direction:column;
+            gap:0.5rem;
+        }
+        textarea{
+            width:100%;
+            height:120px;
+            padding:0.75rem;
+            border:none;
+            border-radius:8px;
+            resize:vertical;
+            font-size:1rem;
+            background:rgba(255,255,255,0.1);
+            color:#e0e0e0;
+            transition:var(--transition);
+        }
+        textarea:focus{
+            outline:none;
+            background:rgba(255,255,255,0.2);
+        }
+        button{
+            align-self:flex-end;
+            padding:0.6rem 1.2rem;
+            background:var(--primary);
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:500;
+            transition:var(--transition);
+        }
+        button:hover{
+            background:#3b7dd9;
+            transform:translateY(-2px);
+        }
+        #output{
+            margin-top:1rem;
+            min-height:80px;
+            padding:0.75rem;
+            border-radius:8px;
+            background:rgba(255,255,255,0.05);
+            font-size:1rem;
+            line-height:1.4;
+        }
+        /* Ad placeholders */
+        #ad-slot-top, #ad-slot-bottom{
+            width:100%;
+            max-width:728px;
+            height:90px;
+            margin:0.5rem auto;
+            background:#222;
+            border:2px dashed #555;
+            color:#888;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:0.9rem;
+        }
+        /* Responsiveness */
+        @media (max-width:480px){
+            h1{font-size:1.6rem;}
+            textarea{height:100px;}
+            #ad-slot-top, #ad-slot-bottom{height:60px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Ad Placeholder -->
+    <div id="ad-slot-top">Ad Slot Top (Adsterra / Monetag)</div>
+
+    <h1>AI Power Tool 6791</h1>
+
+    <section class="glass">
+        <div class="input-group">
+            <label for="prompt">Enter your prompt:</label>
+            <textarea id="prompt" placeholder="Ask anything..."></textarea>
+            <button id="generateBtn">Generate</button>
+        </div>
+        <div id="output" aria-live="polite"></div>
+    </section>
+
+    <!-- Bottom Ad Placeholder -->
+    <div id="ad-slot-bottom">Ad Slot Bottom (Adsterra / Monetag)</div>
+
+    <script>
+        const btn = document.getElementById('generateBtn');
+        const promptEl = document.getElementById('prompt');
+        const outputEl = document.getElementById('output');
+
+        // Simulated AI responses
+        const dummyResponses = [
+            "Here's a concise answer to your query.",
+            "Based on the information provided, I suggest...",
+            "That's an interesting question! The best approach would be...",
+            "After analyzing your input, here's what I recommend:",
+            "Sure thing! Here's a quick rundown:",
+            "Absolutely! Let me break it down for you."
+        ];
+
+        function getRandomResponse(){
+            return dummyResponses[Math.floor(Math.random()*dummyResponses.length)];
+        }
+
+        btn.addEventListener('click', () => {
+            const prompt = promptEl.value.trim();
+            if(!prompt){
+                outputEl.textContent = "⚠️ Please enter a prompt first.";
+                return;
+            }
+            outputEl.textContent = "⏳ Generating response...";
+            btn.disabled = true;
+            // Simulate processing time
+            setTimeout(() => {
+                const response = getRandomResponse() + " \"" + prompt + "\"";
+                outputEl.textContent = response;
+                btn.disabled = false;
+            }, 1800);
+        });
+
+        // Allow pressing Enter+Ctrl to submit
+        promptEl.addEventListener('keydown', e => {
+            if(e.key === 'Enter' && e.ctrlKey){
+                e.preventDefault();
+                btn.click();
+            }
+        });
+    </script>
+</body>
+</html>
